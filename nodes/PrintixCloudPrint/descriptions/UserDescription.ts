@@ -83,7 +83,7 @@ export const userOperations: INodeProperties[] = [
 			{
 				name: 'Find User By ID',
 				value: 'getUser',
-				description: 'Get a user',
+				description: 'Get a user by ID (only returns guest users. Use List Users with query to search for users by email).',
 				action: 'Find user by ID',
 				routing: {
 					request: {
@@ -241,29 +241,6 @@ export const userFields: INodeProperties[] = [
 		},
 		default: '',
 		description: 'Query to search for users',
-	},
-	{
-		displayName: 'Role',
-		name: 'role',
-		type: 'options',
-		options: [
-			{
-				name: 'USER',
-				value: 'USER',
-			},
-			{
-				name: 'GUEST_USER',
-				value: 'GUEST_USER',
-			},
-		],
-		displayOptions: {
-			show: {
-				resource: ['user'],
-				operation: ['getUsers'],
-			},
-		},
-		default: 'USER',
-		description: 'Role to search for users',
 	},
 	{
 		displayName: 'Page',
